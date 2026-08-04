@@ -214,8 +214,5 @@ Un corpus trop petit rend le RAG inutile ; un corpus trop hétérogène rend la 
 - Fine-tuning de l'embedder sur le domaine, avec mesure du gain
 - Détection d'hallucination par vérification d'ancrage phrase par phrase
 
----
 
-## Licence
-
-MIT — voir [LICENSE](LICENSE).
+MAHTOUT Karim
