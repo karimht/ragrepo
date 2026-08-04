@@ -1,0 +1,65 @@
+# =============================================================
+# RAG-Eval — Plan d'experimentation
+# =============================================================
+# Chaque experience fait varier UN facteur, les autres restant fixes
+# a la valeur de reference definie dans `baseline`.
+# =============================================================
+
+baseline: &baseline
+  chunking: recursive
+  chunk_size: 512
+  overlap: 64
+  index: hnsw
+  search_mode: hybrid
+  rerank: false
+  top_k: 5
+  llm: small
+
+experiments:
+
+  E1_chunking:
+    description: "Impact de la strategie de decoupage"
+    variants:
+      - { <<: *baseline, chunking: fixed }
+      - { <<: *baseline, chunking: recursive }
+      - { <<: *baseline, chunking: semantic }
+
+  E2_index:
+    description: "Compromis rappel / latence des index vectoriels"
+    variants:
+      - { <<: *baseline, index: hnsw,     index_params: { m: 16, ef_construction: 64 } }
+      - { <<: *baseline, index: hnsw,     index_params: { m: 32, ef_construction: 128 } }
+      - { <<: *baseline, index: ivfflat,  index_params: { lists: 100, probes: 10 } }
+      - { <<: *baseline, index: none }   # scan sequentiel = rappel de reference
+
+  E3_search_mode:
+    description: "Apport de la fusion hybride"
+    variants:
+      - { <<: *baseline, search_mode: dense }
+      - { <<: *baseline, search_mode: lexical }
+      - { <<: *baseline, search_mode: hybrid }
+
+  E4_rerank:
+    description: "Apport du reranking par cross-encoder"
+    variants:
+      - { <<: *baseline, rerank: false }
+      - { <<: *baseline, rerank: true, rerank_pool: 50 }
+
+  E5_context_size:
+    description: "Taille du contexte transmis au generateur"
+    variants:
+      - { <<: *baseline, top_k: 3 }
+      - { <<: *baseline, top_k: 5 }
+      - { <<: *baseline, top_k: 10 }
+      - { <<: *baseline, top_k: 20 }
+
+  E6_model:
+    description: "Taille du modele de generation"
+    variants:
+      - { <<: *baseline, llm: small }
+      - { <<: *baseline, llm: large }
+
+evaluation:
+  k_values: [1, 3, 5, 10]
+  judge_model: large
+  human_validation_sample: 30

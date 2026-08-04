@@ -1,0 +1,3 @@
+{"question": "Quelle est la procedure decrite pour la mise en service ?", "category": "factual", "reference_answer": "...", "relevant": [{"document": "manuel.pdf", "page": 12, "relevance": 3}]}
+{"question": "En quoi les recommandations de 2023 different-elles de celles de 2021 ?", "category": "multi_hop", "reference_answer": "...", "relevant": [{"document": "rapport_2021.pdf", "page": 4, "relevance": 3}, {"document": "rapport_2023.pdf", "page": 7, "relevance": 3}]}
+{"question": "Quel est le budget previsionnel pour 2030 ?", "category": "unanswerable", "reference_answer": null, "relevant": []}

@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Donnees et resultats
+data/corpus/*
+!data/corpus/.gitkeep
+results/*
+!results/.gitkeep
+*.db
+
+# Modeles telecharges
+.cache/
+models/
+
+.DS_Store
+.idea/
+.vscode/

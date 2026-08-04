@@ -1,0 +1,41 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: rag_eval_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rageval}
+      POSTGRES_USER: ${POSTGRES_USER:-rageval}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rageval}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Les fichiers de sql/ sont joues dans l'ordre alphabetique
+      # au premier demarrage uniquement.
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rageval}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: rag_eval_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rageval}:${POSTGRES_PASSWORD:-rageval}@db:5432/${POSTGRES_DB:-rageval}
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./results:/app/results
+    command: uvicorn rag_eval.api.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  pgdata:
