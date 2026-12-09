@@ -1,4 +1,4 @@
-# RAG-Eval — Banc d'essai pour systèmes RAG sur PostgreSQL
+# RAGREPO — Banc d'essai pour systèmes RAG sur PostgreSQL
 
 > Un système de Retrieval-Augmented Generation construit sur PostgreSQL + pgvector, conçu pour **mesurer** l'impact des choix de récupération sur la qualité des réponses générées.
 
@@ -64,11 +64,10 @@ Question ──► Recherche hybride (RRF en SQL) ──► Reranking ──► 
 ### Installation
 
 ```bash
-git clone https://github.com/karimht/rag-eval.git
-cd rag-eval
+git clone https://github.com/karimht/ragrepo.git
+cd ragrepo
 
 cp .env.example .env
-# Renseigner les variables dans .env
 
 docker compose up -d
 ```
@@ -88,7 +87,7 @@ Stratégies disponibles : `fixed`, `recursive`, `semantic`.
 ### Interroger le système
 
 ```bash
-uvicorn rag_eval.api.main:app --reload
+uvicorn ragragrepo.api.main:app --reload
 ```
 
 ```bash
@@ -175,7 +174,7 @@ Le détail du protocole et les résultats figurent dans [`docs/EXPERIMENTS.md`](
 ```
 .
 ├── sql/                    Schéma, index, requêtes de recherche
-├── src/rag_eval/
+├── src/ragrepo/
 │   ├── ingestion/          Parsing, chunking, embeddings
 │   ├── retrieval/          Recherche dense, lexicale, hybride, reranking
 │   ├── generation/         Prompts et génération ancrée
